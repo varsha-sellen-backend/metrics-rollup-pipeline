@@ -1,0 +1,12 @@
+# Simulator only: no web server, no aggregator.
+spring:
+  main:
+    web-application-type: none
+pipeline:
+  aggregator:
+    enabled: false
+simulator:
+  rate: 1000
+  series: 1000
+  duration: 60s
+  seed: 7
