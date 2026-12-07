@@ -66,7 +66,8 @@ simulator -> Kafka topic `metrics.raw` -> aggregator -> PostgreSQL -> query API
    or a bad timestamp returns `400` with an RFC 7807 `application/problem+json` body.
 9. **Observability.** Micrometer metrics, exposed at `/actuator/prometheus`:
    `samples_ingested_total`, `samples_dlq_total`, `samples_dropped_late_total`,
-   consumer lag per partition, and a timer for rollup write latency.
+   consumer lag (the Kafka client's `records-lag-max`, per consumer), and a
+   timer for rollup write latency.
 10. **Load test.** The simulator can send N samples per second over M series.
     The README reports the throughput and lag I measured on my own machine,
     with the hardware and settings, and makes no claims I did not test.

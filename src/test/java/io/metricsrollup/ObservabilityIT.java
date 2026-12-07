@@ -10,6 +10,7 @@ import java.time.Duration;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.autoconfigure.actuate.observability.AutoConfigureObservability;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -21,6 +22,7 @@ import org.springframework.test.web.servlet.MockMvc;
 /** Criterion 9: pipeline metrics and consumer lag at /actuator/prometheus. */
 @SpringBootTest
 @AutoConfigureMockMvc
+@AutoConfigureObservability // Spring Boot turns metric exporters off in tests unless asked
 @DirtiesContext
 class ObservabilityIT extends IntegrationTestSupport {
 
@@ -52,6 +54,6 @@ class ObservabilityIT extends IntegrationTestSupport {
                 .andExpect(content().string(containsString("samples_dlq_total 1.0")))
                 .andExpect(content().string(containsString("samples_dropped_late_total 1.0")))
                 .andExpect(content().string(containsString("rollup_write_seconds_count")))
-                .andExpect(content().string(containsString("kafka_consumer_fetch_manager_records_lag{")));
+                .andExpect(content().string(containsString("kafka_consumer_fetch_manager_records_lag_max{")));
     }
 }

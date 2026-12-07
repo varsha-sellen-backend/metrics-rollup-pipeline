@@ -69,7 +69,7 @@ PostgreSQL, a Testcontainers base class shared by integration tests.
 - Integration test: after consuming, `/actuator/prometheus` lists
   `samples_ingested_total`, `samples_dlq_total`,
   `samples_dropped_late_total`, `rollup_write_seconds`, and the Kafka client
-  `records_lag` metrics.
+  `records_lag_max` metric.
 
 ## 10. Load test
 - Simulator profile: rate, series count, duration. Run it against the
