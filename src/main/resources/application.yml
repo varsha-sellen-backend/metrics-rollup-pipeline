@@ -1,0 +1,43 @@
+spring:
+  application:
+    name: metrics-rollup-pipeline
+  datasource:
+    url: jdbc:postgresql://localhost:5432/metrics
+    username: metrics
+    password: metrics
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: rollup-aggregator
+      auto-offset-reset: earliest
+      enable-auto-commit: false
+      max-poll-records: 500
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      properties:
+        max.poll.interval.ms: 300000
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+      acks: all
+      properties:
+        enable.idempotence: true
+        linger.ms: 5
+    listener:
+      type: batch
+  mvc:
+    problemdetails:
+      enabled: true
+
+pipeline:
+  raw-topic: metrics.raw
+  dlq-topic: metrics.dlq
+  partitions: 6
+  late-tolerance: 5m
+  max-future-skew: 1m
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus
