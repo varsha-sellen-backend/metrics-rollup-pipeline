@@ -22,7 +22,9 @@ class ApplicationStartsIT extends IntegrationTestSupport {
 
     @Test
     void flywayCreatesTheTables() {
-        assertThat(jdbc.queryForObject("SELECT count(*) FROM rollup_1m", Long.class)).isZero();
-        assertThat(jdbc.queryForObject("SELECT count(*) FROM consumer_offsets", Long.class)).isZero();
+        // Other test classes share this database, so check the tables exist rather than that they are empty.
+        assertThat(jdbc.queryForList(
+                "SELECT table_name FROM information_schema.tables WHERE table_schema = 'public'", String.class))
+                .contains("rollup_1m", "consumer_offsets");
     }
 }
